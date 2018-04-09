@@ -34,8 +34,7 @@ segment output current increases as the contrast step value increases.
 1. Pointer to device handle
 2. True if the display should be inverted, false for normal display
   
-### SSD1306_DisplayOn:
-### SSD1306_DisplayOff:
+### SSD1306_DisplayOn & SSD1306_DisplayOff:
 ```void SSD1306_DisplayOn( struct SSD1306_Device* DeviceHandle )```  
 ```void SSD1306_DisplayOff( struct SSD1306_Device* DeviceHandle )```
   
@@ -55,3 +54,17 @@ Copies the local framebuffer to the display.
   
 #### Parameters:
 1. Pointer to device handle
+  
+### SSD1306_SetHFlip & SSD1306_SetVFlip:
+```void SSD1306_SetHFlip( struct SSD1306_Device* DeviceHandle, bool On )```
+  
+```void SSD1306_SetVFlip( struct SSD1306_Device* DeviceHandle, bool On )```
+  
+***SSD1306 Datasheet page 63: Set Segment Re-map:***
+>This command changes the mapping between the display data column address and the segment driver. It
+allows flexibility in OLED module design. Please refer to Table 9-1.
+This command only affects subsequent data input. Data already stored in GDDRAM will have no changes. 
+  
+#### Parameters:
+1. Pointer to device handle
+2. True to enable horizontal/vertical flip
