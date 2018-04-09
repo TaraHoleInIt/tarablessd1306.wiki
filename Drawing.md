@@ -66,7 +66,7 @@ Draws a box starting from (x1,y1) to (x2,y2) with color (Color), optionally fill
 ### SSD1306_Clear:
 ```void SSD1306_Clear( struct SSD1306_Device* DeviceHandle, int Color )```
   
-Fills the local framebuffer with (Color)
+Fills the local framebuffer with (Color)  
 ***Note: This does not send the framebuffer to the screen on it's own***
   
 #### Parameters:
