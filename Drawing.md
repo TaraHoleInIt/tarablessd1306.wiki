@@ -1,0 +1,51 @@
+## Colors:
+* ***SSD_COLOR_BLACK:*** The pixel will be turned off
+* ***SSD_COLOR_WHITE:*** The pixel will be turned on
+* ***SSD_COLOR_XOR:*** XOR Will be performed instead of setting a color
+  
+***Note:*** These will appear inverted if you set the display to inverted with SSD1306_SetInverted
+
+## Drawing operations:
+### SSD1306_DrawPixel:
+```void IRAM_ATTR SSD1306_DrawPixel( struct SSD1306_Device* DeviceHandle, int x, int y, int Color )```
+  
+Sets a pixel at (x,y) to (Color)
+#### Parameters:
+1. Pointer to device handle
+2. X Coordinate
+3. Y Coordinate
+4. Colour to draw with
+  
+### SSD1306_DrawHLine:
+```void IRAM_ATTR SSD1306_DrawHLine( struct SSD1306_Device* DeviceHandle, int x, int y, int Width, int Color )```
+  
+Draws a horizontal line starting from (x,y) to (x + width,y) using the color (Color)  
+#### Parameters:
+1. Pointer to device handle
+2. Starting X coordinate
+3. Starting Y coordinate
+4. Width of line
+5. Color of line
+  
+### SSD1306_DrawVLine:
+```void IRAM_ATTR SSD1306_DrawVLine( struct SSD1306_Device* DeviceHandle, int x, int y, int Height, int Color )```
+  
+Draws a vertical line starting from (x,y) to (x,y + width) with the color (Color)  
+#### Parameters:
+1. Pointer to device handle
+2. Starting X coordinate
+3. Starting Y coordinate
+4. Height of line
+5. Color of line
+  
+### SSD1306_DrawLine:
+```void IRAM_ATTR SSD1306_DrawLine( struct SSD1306_Device* DeviceHandle, int x0, int y0, int x1, int y1, int Color )```
+  
+Draws a line starting from (x0,y0) to (x1,y1) with the color (Color)  
+#### Parameters:
+1. Pointer to device handle
+2. Starting X coordinate
+3. Starting Y coordinate
+4. Ending X coordinate
+5. Ending Y coordinate
+5. Color of line
