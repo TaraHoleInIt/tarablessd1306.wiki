@@ -51,7 +51,7 @@ state and high impedance state, respectively.
 ```void SSD1306_Update( struct SSD1306_Device* DeviceHandle )```
   
 Copies the local framebuffer to the display.  
-***this MUST be called if you want to see anything.***
+***This MUST be called when you want to display what you've drawn.***
   
 #### Parameters:
 1. Pointer to device handle
