@@ -22,3 +22,19 @@ example of setting the command C0h/C8h and D3h.
 #### Parameters:
 1. Pointer to device handle
 2. New value for display offset
+  
+***Note:*** Untested outside init
+  
+### SSD1306_SetDisplayStartLine:
+```void SSD1306_SetDisplayStartLine( struct SSD1306_Device* DeviceHandle, int Line )```
+  
+***SSD1306 Datasheet page 36:***
+>This command sets the Display Start Line register to determine starting address of display RAM, by selecting
+a value from 0 to 63. With value equal to 0, RAM row 0 is mapped to COM0. With value equal to 1, RAM
+row 1 is mapped to COM0 and so on.
+  
+#### Parameters:
+1. Pointer to device handle
+2. New value for display start line
+  
+***Note:*** Untested outside init
