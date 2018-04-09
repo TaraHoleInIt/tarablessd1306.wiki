@@ -34,4 +34,24 @@ segment output current increases as the contrast step value increases.
 1. Pointer to device handle
 2. True if the display should be inverted, false for normal display
   
-
+### SSD1306_DisplayOn:
+### SSD1306_DisplayOff:
+```void SSD1306_DisplayOn( struct SSD1306_Device* DeviceHandle )```  
+```void SSD1306_DisplayOff( struct SSD1306_Device* DeviceHandle )```
+  
+***SSD1306 Datasheet page: 37***
+>These single byte commands are used to turn the OLED panel display ON or OFF.
+When the display is ON, the selected circuits by Set Master Configuration command will be turned ON.
+When the display is OFF, those circuits will be turned OFF and the segment and common output are in VSS
+state and high impedance state, respectively.
+  
+***Note:*** Untested outside init
+  
+## SSD1306_Update:
+```void SSD1306_Update( struct SSD1306_Device* DeviceHandle )```
+  
+Copies the local framebuffer to the display.  
+***this MUST be called if you want to see anything.***
+  
+#### Parameters:
+1. Pointer to device handle
