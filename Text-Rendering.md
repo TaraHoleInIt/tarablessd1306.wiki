@@ -28,6 +28,16 @@
 Rather than write a description for each one of these, just imagine a compass on top of your display.  
 For example, text with TextAnchor_SouthEast will be drawn in the bottom right of the screen.
   
+### SSD1306_SetFont:
+```bool SSD1306_SetFont( struct SSD1306_Device* Display, const struct SSD1306_FontDef* Font )```
+  
+Sets the current font to (Font) which will be used for all text operations until changed again.  
+#### Parameters:
+1. Pointer to display handle
+2. Pointer to font definition  
+#### Returns:
+True if the display handle and font are valid
+  
 ### SSD1306_FontForceProportional:
 ```void SSD1306_FontForceProportional( struct SSD1306_Device* Display, bool Force )```
   
@@ -114,3 +124,36 @@ Returns the width of the given string (Text) in pixels.
 Width in pixels of the given string (Text).  
 ***Note:*** Can return 0 if the font contains none of the characters contained in (Text)
   
+### SSD1306_FontDrawString:
+```void SSD1306_FontDrawString( struct SSD1306_Device* Display, int x, int y, const char* Text, int Color )```
+  
+Draws the string (Text) at (x,y) in color (Color) using the current font.  
+#### Parameters:
+1. Pointer to display handle
+2. X Coordinate
+3. Y Coordinate
+4. String to draw
+5. Color to draw string with
+  
+### SSD1306_FontDrawAnchoredString:
+```void SSD1306_FontDrawAnchoredString( struct SSD1306_Device* Display, TextAnchor Anchor, const char* Text, int Color )```
+  
+Draws the given string (Text) aligned to (Anchor) with the color (Color) with the current font.  
+#### Parameters:
+1. Pointer to display handle
+2. TextAnchor Which tells us where to align (Text) to
+3. String to draw
+4. Color to draw the string with
+  
+### SSD1306_FontGetAnchoredStringCoords:
+```void SSD1306_FontGetAnchoredStringCoords( struct SSD1306_Device* Display, int* OutX, int* OutY, TextAnchor Anchor, const char* Text )```
+  
+It's kind of like SSD1306_FontDrawAnchoredString except it returns ***where*** it would draw the string at instead of actually drawing it.  
+#### Parameters:
+1. Pointer to display handle
+2. Pointer to integer which will receive x coordinate
+3. Pointer to integer which will receive y coordinate
+4. TextAnchor Which tells us where to align (Text) to
+5. String that would have been drawn
+  
+
